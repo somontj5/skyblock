@@ -6,3 +6,4 @@ state.tmp
 bot.lock
 *.png
 __pycache__/
+shots/

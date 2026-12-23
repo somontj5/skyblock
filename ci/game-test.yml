@@ -1,0 +1,40 @@
+# Разовая проверка совместимости. Без расписания и без аккаунтов.
+name: game-test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  game:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Скачать игру (зеркало APKPure) и проверить подпись
+        run: |
+          curl -fsSL -o game.xapk "https://d.apkpure.net/b/XAPK/com.sandboxol.blockymods?version=latest"
+          unzip -q game.xapk '*.apk' -d apk
+          signer=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          for f in apk/*.apk; do
+            "$signer" verify --print-certs "$f" | grep -i 3563eaee97e4e4d0148668f42a92f2ab908368446e419483d49196540f91321d
+          done
+      - name: Включить KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          ram-size: 4096M
+          disk-size: 8G
+          script: python tests/game_smoke.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shots
+          path: shots
+          if-no-files-found: ignore

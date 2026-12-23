@@ -3,6 +3,7 @@ import unittest
 from unittest import mock
 
 import bot
+import make_accounts
 
 CFG = {"adb": "adb", "package": "p",
        "farm_emulator": {"serial": "farm"}, "main_emulator": {"serial": "main"}}
@@ -50,6 +51,13 @@ class CycleTest(unittest.TestCase):
         self.assertEqual(bot.cycle(CFG, STEPS, ACCOUNTS, state), ["main"])
         self.assertEqual(sum(c.args[1] is STEPS["collect"] for c in play.call_args_list), 2)
         self.assertEqual(state["pending"], ["a", "b"])
+
+
+class AccountsTest(unittest.TestCase):
+    def test_25_accounts(self):
+        names = [a["login"] for a in make_accounts.build("x")["farmers"]]
+        self.assertEqual(len(set(names)), 25)
+        self.assertEqual(names[:2] + names[-1:], ["qwertybg01", "qwertybg02", "qwertybg025"])
 
 
 class SafetyTest(unittest.TestCase):

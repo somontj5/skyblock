@@ -15,6 +15,11 @@
 Сам фарм там запускать нельзя: правила GitHub запрещают использовать их серверы не для разработки проекта.
 Настоящие логины и пароли в репозиторий не добавляйте.
 
+## Проверка игры на GitHub (без аккаунтов)
+Откройте https://github.com/somontj5/skyblock/new/main?filename=.github/workflows/game-test.yml ,
+вставьте содержимое `ci/game-test.yml`, нажмите **Commit changes**. Затем **Actions** → `game-test` → **Run workflow**.
+Снимки экрана будут в артефакте `shots`. Проверка показывает только, ставится и запускается ли игра.
+
 ## Где запускать
 Нужна машина, где можно держать два эмулятора: ПК или Windows-сервер с поддержкой вложенной
 виртуализации (проверьте это до оплаты), либо два облачных телефона с доступом по ADB
@@ -24,7 +29,8 @@
 1. Установите Python 3, эмулятор (в примере LDPlayer 9) и `pip install pillow`. Включите ADB в обоих эмуляторах.
 2. Установите игру в оба. Во 2-м один раз войдите вручную в принимающий аккаунт.
 3. Скопируйте `config.example.json` → `config.json`, `accounts.example.json` → `accounts.json`,
-   `steps.example.json` → `steps.json`. Вместо файла аккаунтов можно задать переменную `SKYBLOCK_ACCOUNTS`.
+   `steps.example.json` → `steps.json`. `python make_accounts.py` создаст `accounts.json` с 25 аккаунтами (проверьте написание номеров в `TEMPLATE`);
+   данные основного аккаунта впишите в `main`. Вместо файла аккаунтов можно задать переменную `SKYBLOCK_ACCOUNTS`.
 4. `python bot.py shot farm` (или `shot main`) сохраняет `screen.png`. Откройте в Paint и перепишите
    координаты кнопок в `steps.json` вместо `null`.
 5. Эталоны экранов: `python bot.py crop login_screen.png x1 y1 x2 y2`, те же числа впишите в `box`.
