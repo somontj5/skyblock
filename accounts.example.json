@@ -1,0 +1,7 @@
+{
+  "main": {"login": "", "password": ""},
+  "farmers": [
+    {"name": "farm1", "login": "LOGIN_1", "password": "PASSWORD_1"},
+    {"name": "farm2", "login": "LOGIN_2", "password": "PASSWORD_2"}
+  ]
+}

@@ -1,13 +1,31 @@
 {
+  "login": [
+    {"expect": "login_screen.png", "box": [0, 0, 100, 100]},
+    {"tap": null, "note": "поле логина"},
+    {"text": "{login}"},
+    {"tap": null, "note": "поле пароля"},
+    {"text": "{password}"},
+    {"tap": null, "note": "войти", "wait": 20}
+  ],
   "collect": [
     {"tap": null, "note": "открыть SkyBlock", "wait": 40},
-    {"tap": null, "note": "телепорт на остров / к автошахте", "wait": 10},
-    {"tap": null, "note": "забрать монеты"}
+    {"tap": null, "note": "телепорт к шахте", "wait": 10},
+    {"swipe": null, "note": "идти: [x1, y1, x2, y2, мс]"},
+    {"tap": null, "note": "забрать монеты", "repeat": 1}
+  ],
+  "main_enter": [
+    {"tap": null, "note": "2-й эмулятор: открыть SkyBlock (там вход уже выполнен)", "wait": 40}
   ],
   "transfer": [
-    {"who": "main", "tap": null, "note": "основной заходит в SkyBlock", "wait": 40},
-    {"who": "farmer", "tap": null, "note": "открыть передачу / торговлю"},
-    {"who": "farmer", "tap": null, "note": "выбрать всю сумму и подтвердить"},
-    {"who": "main", "tap": null, "note": "принять"}
+    {"who": "farmer", "tap": null, "note": "открыть торговлю со 2 ботом"},
+    {"who": "main", "tap": null, "note": "принять приглашение"},
+    {"who": "farmer", "tap": null, "note": "выбрать все монеты"},
+    {"who": "farmer", "expect": "trade.png", "box": [0, 0, 100, 100]},
+    {"who": "farmer", "tap": null, "note": "подтвердить"},
+    {"who": "main", "tap": null, "note": "подтвердить"}
+  ],
+  "logout": [
+    {"tap": null, "note": "меню / настройки"},
+    {"tap": null, "note": "выйти из аккаунта", "wait": 5}
   ]
 }

@@ -1,4 +1,5 @@
 config.json
+accounts.json
 steps.json
 state.json
 state.tmp
