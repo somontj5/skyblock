@@ -1,0 +1,21 @@
+{
+  "adb": "C:/LDPlayer/LDPlayer9/adb.exe",
+  "package": "com.sandboxol.blockymods",
+  "boot_timeout": 300,
+  "game_load_wait": 45,
+  "transfer_every_hours": 48,
+  "main": {
+    "name": "main",
+    "serial": "emulator-5554",
+    "start": ["C:/LDPlayer/LDPlayer9/ldconsole.exe", "launch", "--index", "0"],
+    "stop": ["C:/LDPlayer/LDPlayer9/ldconsole.exe", "quit", "--index", "0"]
+  },
+  "farmers": [
+    {
+      "name": "farm1",
+      "serial": "emulator-5556",
+      "start": ["C:/LDPlayer/LDPlayer9/ldconsole.exe", "launch", "--index", "1"],
+      "stop": ["C:/LDPlayer/LDPlayer9/ldconsole.exe", "quit", "--index", "1"]
+    }
+  ]
+}

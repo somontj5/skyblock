@@ -1,0 +1,13 @@
+{
+  "collect": [
+    {"tap": null, "note": "открыть SkyBlock", "wait": 40},
+    {"tap": null, "note": "телепорт на остров / к автошахте", "wait": 10},
+    {"tap": null, "note": "забрать монеты"}
+  ],
+  "transfer": [
+    {"who": "main", "tap": null, "note": "основной заходит в SkyBlock", "wait": 40},
+    {"who": "farmer", "tap": null, "note": "открыть передачу / торговлю"},
+    {"who": "farmer", "tap": null, "note": "выбрать всю сумму и подтвердить"},
+    {"who": "main", "tap": null, "note": "принять"}
+  ]
+}

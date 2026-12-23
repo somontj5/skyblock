@@ -1,0 +1,7 @@
+config.json
+steps.json
+state.json
+state.tmp
+bot.lock
+*.png
+__pycache__/
